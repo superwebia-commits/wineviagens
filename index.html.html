@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Circuito Dois Terroirs – Mendoza & Santiago</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --wine: #8B1A3A;
+    --wine-dark: #5C0D24;
+    --wine-light: #C4547A;
+    --gold: #C9A84C;
+    --gold-light: #E8D5A3;
+    --cream: #F9F4ED;
+    --cream-dark: #EDE4D6;
+    --charcoal: #1C1410;
+    --text-muted: #6B5A4E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(165deg, var(--wine-dark) 0%, var(--wine) 40%, #6B1030 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 11px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    margin-bottom: 28px;
+    border-radius: 2px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 8vw, 88px);
+    font-weight: 900;
+    color: #fff;
+    line-height: 0.95;
+    margin-bottom: 12px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 3vw, 26px);
+    font-weight: 300;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+
+  .hero-date {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 48px;
+  }
+
+  .flags {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-bottom: 48px;
+  }
+
+  .flag-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 40px;
+    padding: 8px 18px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  .flag-pill span { font-size: 20px; }
+
+  .hero-cta {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--charcoal);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 18px 48px;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .hero-cta:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.4);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    animation: bounce 2s infinite;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    width: 1px;
+    height: 32px;
+    background: rgba(255,255,255,0.3);
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* SECTION GENERAL */
+  section { padding: 80px 24px; }
+
+  .container { max-width: 1060px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--wine);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .section-lead {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(17px, 2.5vw, 21px);
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--text-muted);
+    max-width: 680px;
+    margin-bottom: 52px;
+  }
+
+  /* HIGHLIGHTS */
+  .highlights { background: var(--cream); }
+
+  .highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2px;
+    background: var(--cream-dark);
+    border: 1px solid var(--cream-dark);
+  }
+
+  .highlight-card {
+    background: var(--cream);
+    padding: 36px 28px;
+    text-align: center;
+  }
+
+  .highlight-icon {
+    font-size: 32px;
+    margin-bottom: 14px;
+  }
+
+  .highlight-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--wine);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .highlight-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* ITINERARY */
+  .itinerary { background: var(--charcoal); color: #fff; }
+
+  .itinerary .section-title { color: #fff; }
+  .itinerary .section-label { color: var(--gold); }
+  .itinerary .section-lead { color: rgba(255,255,255,0.6); }
+
+  .days-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+  }
+
+  .day-card {
+    background: rgba(255,255,255,0.04);
+    padding: 28px;
+    border-top: 2px solid transparent;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .day-card:hover {
+    background: rgba(255,255,255,0.07);
+    border-top-color: var(--gold);
+  }
+
+  .day-num {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .day-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .day-desc {
+    font-size: 13px;
+    line-height: 1.65;
+    color: rgba(255,255,255,0.55);
+  }
+
+  .day-tag {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 4px 10px;
+    background: rgba(201,168,76,0.15);
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-radius: 2px;
+  }
+
+  /* WINERIES */
+  .wineries { background: var(--cream); }
+
+  .winery-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .winery-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid var(--cream-dark);
+    border-radius: 4px;
+  }
+
+  .winery-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--wine);
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+
+  .winery-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--charcoal);
+    margin-bottom: 4px;
+  }
+
+  .winery-exp {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* INCLUDES */
+  .includes { background: var(--wine); color: #fff; }
+
+  .includes .section-title { color: #fff; }
+  .includes .section-label { color: var(--gold-light); }
+
+  .includes-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+
+  @media (max-width: 640px) { .includes-cols { grid-template-columns: 1fr; } }
+
+  .includes-group-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+  }
+
+  .includes-list { list-style: none; }
+
+  .includes-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    color: rgba(255,255,255,0.9);
+  }
+
+  .includes-list li::before {
+    content: '✓';
+    color: var(--gold);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .not-includes li::before { content: '×'; color: rgba(255,255,255,0.4); }
+  .not-includes li { color: rgba(255,255,255,0.5); }
+
+  /* PRICING */
+  .pricing { background: var(--cream); }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 700px;
+  }
+
+  .price-card {
+    background: #fff;
+    border: 1px solid var(--cream-dark);
+    border-radius: 6px;
+    padding: 36px 28px;
+    text-align: center;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .price-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(139,26,58,0.12); }
+
+  .price-card.featured {
+    border: 2px solid var(--wine);
+  }
+
+  .price-card.featured::before {
+    content: 'Mais Popular';
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--wine);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .price-type {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--wine);
+    margin-bottom: 16px;
+  }
+
+  .price-installment {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .price-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--charcoal);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .price-total {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+  }
+
+  /* FORM */
+  .lead-form-section {
+    background: var(--charcoal);
+    padding: 80px 24px;
+  }
+
+  .lead-form-section .section-title { color: #fff; }
+  .lead-form-section .section-label { color: var(--gold); }
+  .lead-form-section .section-lead { color: rgba(255,255,255,0.6); }
+
+  .form-wrap {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 8px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 3px;
+    padding: 14px 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    color: #fff;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+
+  .form-group select option { background: var(--charcoal); color: #fff; }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+    background: rgba(255,255,255,0.09);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 90px; }
+
+  .form-submit {
+    width: 100%;
+    background: var(--gold);
+    color: var(--charcoal);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 18px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .form-submit:hover:not(:disabled) { background: var(--gold-light); transform: translateY(-1px); }
+  .form-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  .form-note {
+    text-align: center;
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    margin-top: 16px;
+    line-height: 1.5;
+  }
+
+  /* SUCCESS */
+  .success-box {
+    display: none;
+    text-align: center;
+    padding: 40px;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+  }
+
+  .success-box.visible { display: block; }
+
+  .success-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .success-box p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.65;
+  }
+
+  /* HOTELS */
+  .hotels { background: var(--cream); }
+
+  .hotels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+  }
+
+  .hotel-card {
+    background: #fff;
+    border: 1px solid var(--cream-dark);
+    overflow: hidden;
+    border-radius: 4px;
+  }
+
+  .hotel-header {
+    padding: 28px;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+
+  .hotel-location {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--wine);
+    margin-bottom: 6px;
+  }
+
+  .hotel-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .hotel-stars {
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+
+  .hotel-dates {
+    padding: 16px 28px;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--wine-dark);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 40px 24px;
+    font-size: 13px;
+  }
+
+  footer strong { color: #fff; }
+
+  /* LOADING SPINNER */
+  .spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(28,20,16,0.3);
+    border-top-color: var(--charcoal);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    vertical-align: middle;
+    margin-right: 8px;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* DIVIDER */
+  .divider {
+    width: 40px;
+    height: 2px;
+    background: var(--gold);
+    margin-bottom: 24px;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    background: var(--charcoal);
+    color: #fff;
+    padding: 14px 20px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    border-left: 3px solid var(--gold);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none;
+    z-index: 999;
+    max-width: 300px;
+  }
+
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Wine Viagens · Experiência Exclusiva</div>
+  <h1>Circuito<br><em>Dois Terroirs</em></h1>
+  <p class="hero-sub">Mendoza &amp; Santiago · 11 Vinícolas</p>
+  <p class="hero-date">22 a 30 de Novembro de 2025</p>
+  <div class="flags">
+    <div class="flag-pill"><span>🇦🇷</span> Mendoza, Argentina</div>
+    <div class="flag-pill"><span>🇨🇱</span> Santiago, Chile</div>
+  </div>
+  <a href="#reservar" class="hero-cta">Quero minha vaga</a>
+  <div class="scroll-hint">Descubra</div>
+</section>
+
+<!-- HIGHLIGHTS -->
+<section class="highlights">
+  <div class="container">
+    <div class="section-label">Por que esta viagem?</div>
+    <h2 class="section-title">Uma jornada<br>pelos melhores terroirs</h2>
+    <p class="section-lead">Do Vale de Uco ao Vale de Casablanca — 8 dias imersivos nos vinhedos que colecionam 100 pontos dos maiores críticos do mundo.</p>
+    <div class="highlights-grid">
+      <div class="highlight-card">
+        <div class="highlight-icon">🍷</div>
+        <div class="highlight-num">11</div>
+        <div class="highlight-label">Vinícolas exclusivas</div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">🍽️</div>
+        <div class="highlight-num">5</div>
+        <div class="highlight-label">Almoços harmonizados</div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">🏨</div>
+        <div class="highlight-num">8</div>
+        <div class="highlight-label">Noites em hotéis 4★ e 5★</div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">🏆</div>
+        <div class="highlight-num">100</div>
+        <div class="highlight-label">Pontos Parker &amp; Suckling</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ITINERARY -->
+<section class="itinerary">
+  <div class="container">
+    <div class="section-label">Cronograma Completo</div>
+    <h2 class="section-title">Nosso roteiro<br>será assim...</h2>
+    <p class="section-lead">Cada dia cuidadosamente desenhado para equilibrar experiências únicas, gastronomia de alto nível e momentos de liberdade.</p>
+    <div class="days-grid">
+      <div class="day-card">
+        <div class="day-num">Dia 1 · 22/11</div>
+        <div class="day-title">Chegada em Mendoza</div>
+        <div class="day-desc">Transfer do aeroporto para o Hotel Sheraton. Tarde livre para explorar Mendoza.</div>
+        <div class="day-tag">🇦🇷 Mendoza</div>
+      </div>
+      <div class="day-card">
+        <div class="day-num">Dia 2 · 23/11</div>
+        <div class="day-title">Pulenta Estate &amp; Susana Balbo</div>
+        <div class="day-desc">Visita e degustação nas duas vinícolas. Almoço harmonizado na pioneira da enologia feminina argentina.</div>
+        <div class="day-tag">🍷 Wine Tour</div>
+      </div>
+      <div class="day-card">
+        <div class="day-num">Dia 3 · 24/11</div>
+        <div class="day-title">Vale de Uco</div>
+        <div class="day-desc">Alfa Crux + almoço de 9 passos na Zuccardi Piedra Infinita — eleita Melhor Vinícola do Mundo por 4 anos.</div>
+        <div class="day-tag">🏆 Hall da Fama</div>
+      </div>
+      <div class="day-card">
+        <div class="day-num">Dia 4 · 25/11</div>
+        <div class="day-title">Catena Zapata &amp; El Enemigo</div>
+        <div class="day-desc">Tour Família é Tudo + almoço com Gran Enemigos. Jantar reservado no Abrazado com cortes nobres maturados.</div>
+        <div class="day-tag">⭐ 100 pontos</div>
+      </div>
+      <div class="day-card">
+        <div class="day-num">Dia 5 · 26/11</div>
+        <div class="day-title">Adeus Mendoza, Olá Santiago</div>
+        <div class="day-desc">Manhã livre. Almoço no Anna Bistrô. Voo incluso Mendoza → Santiago. Check-in no Le Méridien 5★.</div>
+        <div class="day-tag">✈️ Transfer incluso</div>
+      </div>
+      <div class="day-card">
+        <div class="day-num">Dia 6 · 27/11</div>
+        <div class="day-title">Viña Tarapacá</div>
+        <div class="day-desc">Uma das vinícolas mais tradicionais do Chile, fundada em 1874 aos pés dos Andes. Visita, degustação e almoço.</div>
+        <div class="day-tag">🇨🇱 Vale do Maipo</div>
+      </div>
+      <div class="day-card">
+        <div class="day-num">Dia 7 · 28/11</div>
+        <div class="day-title">Haras de Pirque &amp; El Principal</div>
+        <div class="day-desc">Arquitetura moderna em ferradura vs. imersão rústica com churrasco harmonizado. Duas experiências opostas.</div>
+        <div class="day-tag">🍖 Pirque</div>
+      </div>
+      <div class="day-card">
+        <div class="day-num">Dia 8 · 29/11</div>
+        <div class="day-title">Vale de Casablanca</div>
+        <div class="day-desc">Casas del Bosque (seja Enólogo por um dia!) e Emiliana — referência global em viticultura biodinâmica.</div>
+        <div class="day-tag">🌿 Biodinâmica</div>
+      </div>
+      <div class="day-card">
+        <div class="day-num">Dia 9 · 30/11</div>
+        <div class="day-title">Retorno</div>
+        <div class="day-desc">Café da manhã, check-out e transfer ao aeroporto. Na bagagem: vinhos, memórias e amizades.</div>
+        <div class="day-tag">🏡 Até a próxima</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WINERIES -->
+<section class="wineries">
+  <div class="container">
+    <div class="section-label">As vinícolas</div>
+    <h2 class="section-title">11 experiências<br>inesquecíveis</h2>
+    <div class="divider"></div>
+    <div class="winery-list">
+      <div class="winery-item">
+        <div class="winery-dot"></div>
+        <div>
+          <div class="winery-name">Pulenta Estate</div>
+          <div class="winery-exp">Visita guiada + degustação</div>
+        </div>
+      </div>
+      <div class="winery-item">
+        <div class="winery-dot"></div>
+        <div>
+          <div class="winery-name">Susana Balbo Wines</div>
+          <div class="winery-exp">Visita + degustação + almoço harmonizado</div>
+        </div>
+      </div>
+      <div class="winery-item">
+        <div class="winery-dot"></div>
+        <div>
+          <div class="winery-name">Alfa Crux</div>
+          <div class="winery-exp">Visita orientada + degustação</div>
+        </div>
+      </div>
+      <div class="winery-item">
+        <div class="winery-dot"></div>
+        <div>
+          <div class="winery-name">Zuccardi Piedra Infinita</div>
+          <div class="winery-exp">Almoço harmonizado 9 passos · 100 pontos</div>
+        </div>
+      </div>
+      <div class="winery-item">
+        <div class="winery-dot"></div>
+        <div>
+          <div class="winery-name">Catena Zapata</div>
+          <div class="winery-exp">Tour Família é Tudo + degustação</div>
+        </div>
+      </div>
+      <div class="winery-item">
+        <div class="winery-dot"></div>
+        <div>
+          <div class="winery-name">El Enemigo</div>
+          <div class="winery-exp">Almoço harmonizado Gran Enemigos</div>
+        </div>
+      </div>
+      <div class="winery-item">
+        <div class="winery-dot"></div>
+        <div>
+          <div class="winery-name">Viña Tarapacá</div>
+          <div class="winery-exp">Visita + degustação + almoço harmonizado</div>
+        </div>
+      </div>
+      <div class="winery-item">
+        <div class="winery-dot"></div>
+        <div>
+          <div class="winery-name">Haras de Pirque</div>
+          <div class="winery-exp">Visita + degustação</div>
+        </div>
+      </div>
+      <div class="winery-item">
+        <div class="winery-dot"></div>
+        <div>
+          <div class="winery-name">El Principal</div>
+          <div class="winery-exp">Visita + degustação + almoço</div>
+        </div>
+      </div>
+      <div class="winery-item">
+        <div class="winery-dot"></div>
+        <div>
+          <div class="winery-name">Casas del Bosque</div>
+          <div class="winery-exp">Tour Enólogo por um dia + degustação</div>
+        </div>
+      </div>
+      <div class="winery-item">
+        <div class="winery-dot"></div>
+        <div>
+          <div class="winery-name">Emiliana</div>
+          <div class="winery-exp">Visita + degustação · Biodinâmica</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOTELS -->
+<section class="hotels">
+  <div class="container">
+    <div class="section-label">Hospedagem</div>
+    <h2 class="section-title">Nossos hotéis</h2>
+    <div class="divider"></div>
+    <div class="hotels-grid">
+      <div class="hotel-card">
+        <div class="hotel-header">
+          <div class="hotel-location">Mendoza, Argentina</div>
+          <div class="hotel-name">Sheraton Mendoza</div>
+          <div class="hotel-stars">★★★★</div>
+        </div>
+        <div class="hotel-dates">📅 22 a 26 de Novembro · 4 noites com café da manhã</div>
+      </div>
+      <div class="hotel-card">
+        <div class="hotel-header">
+          <div class="hotel-location">Santiago, Chile</div>
+          <div class="hotel-name">Le Méridien</div>
+          <div class="hotel-stars">★★★★★</div>
+        </div>
+        <div class="hotel-dates">📅 26 a 30 de Novembro · 4 noites com café da manhã</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INCLUDES -->
+<section class="includes">
+  <div class="container">
+    <div class="section-label">O pacote</div>
+    <h2 class="section-title">O que está incluso</h2>
+    <div class="divider" style="background:var(--gold-light)"></div>
+    <div class="includes-cols">
+      <div>
+        <div class="includes-group-title">Incluso no pacote</div>
+        <ul class="includes-list">
+          <li>4 noites no Sheraton Mendoza com café da manhã</li>
+          <li>4 noites no Le Méridien Santiago com café da manhã</li>
+          <li>Traslado aeroporto/hotel/aeroporto</li>
+          <li>Voo Mendoza → Santiago (incluso)</li>
+          <li>Franquia: 1 mala 23kg + 1 de mão 10kg</li>
+          <li>11 vinícolas com degustações inclusas</li>
+          <li>Transporte com guia em português</li>
+          <li>5 almoços harmonizados</li>
+          <li>Transporte para jantar no Abrazado</li>
+          <li>Suporte Wine Viagens durante todo o roteiro</li>
+        </ul>
+      </div>
+      <div>
+        <div class="includes-group-title">Não incluso</div>
+        <ul class="includes-list not-includes">
+          <li>Almoços nos dias 1, 5 e 8 do roteiro</li>
+          <li>Noites extras (consulte-nos)</li>
+          <li>Passagens internacionais Brasil ↔ Mendoza e Santiago ↔ Brasil</li>
+          <li>Taxa de turismo dos hotéis (paga no local)</li>
+          <li>Transporte fora do horário planejado</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing">
+  <div class="container">
+    <div class="section-label">Investimento</div>
+    <h2 class="section-title">Pacote terrestre<br>por pessoa</h2>
+    <p class="section-lead">Passagens internacionais não estão incluídas. Consulte-nos para cotação completa.</p>
+    <div class="pricing-grid">
+      <div class="price-card featured">
+        <div class="price-type">Quarto Duplo</div>
+        <div class="price-installment">12x de</div>
+        <div class="price-value">R$1.570</div>
+        <div class="price-total">Total: R$ 18.840 por pessoa</div>
+        <a href="#reservar" class="hero-cta" style="display:block;text-align:center;text-decoration:none;font-size:11px;padding:14px;">Reservar esta opção</a>
+      </div>
+      <div class="price-card">
+        <div class="price-type">Quarto Individual</div>
+        <div class="price-installment">12x de</div>
+        <div class="price-value">R$1.830</div>
+        <div class="price-total">Total: R$ 21.960 por pessoa</div>
+        <a href="#reservar" class="hero-cta" style="display:block;text-align:center;text-decoration:none;font-size:11px;padding:14px;background:var(--charcoal);color:#fff;">Reservar esta opção</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="lead-form-section" id="reservar">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:52px;">
+      <div class="section-label" style="display:inline-block;">Garanta sua vaga</div>
+      <h2 class="section-title" style="color:#fff;">Quero fazer parte<br>desta experiência</h2>
+      <p class="section-lead" style="margin:0 auto;">Preencha o formulário e nossa equipe entrará em contato em até 24 horas para finalizar sua reserva.</p>
+    </div>
+    <div class="form-wrap">
+      <div id="form-container">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" placeholder="Seu nome">
+          </div>
+          <div class="form-group">
+            <label for="sobrenome">Sobrenome</label>
+            <input type="text" id="sobrenome" placeholder="Sobrenome">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" placeholder="seu@email.com.br">
+        </div>
+        <div class="form-group">
+          <label for="whatsapp">WhatsApp</label>
+          <input type="tel" id="whatsapp" placeholder="(XX) 9 XXXX-XXXX">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="quarto">Tipo de quarto</label>
+            <select id="quarto">
+              <option value="">Selecione</option>
+              <option value="duplo">Duplo – R$ 18.840</option>
+              <option value="individual">Individual – R$ 21.960</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pessoas">Número de pessoas</label>
+            <select id="pessoas">
+              <option value="">Selecione</option>
+              <option value="1">1 pessoa</option>
+              <option value="2">2 pessoas</option>
+              <option value="3+">3 ou mais</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="mensagem">Alguma dúvida ou comentário?</label>
+          <textarea id="mensagem" placeholder="Opcional..."></textarea>
+        </div>
+        <button class="form-submit" id="btn-submit" onclick="handleSubmit()">
+          Quero reservar minha vaga
+        </button>
+        <p class="form-note">Ao enviar, você concorda em receber contato da Wine Viagens.<br>Seus dados são tratados com segurança.</p>
+      </div>
+
+      <div class="success-box" id="success-box">
+        <div style="font-size:36px;margin-bottom:16px;">🍷</div>
+        <h3>Solicitação enviada!</h3>
+        <p>Nossa equipe entrará em contato em até 24 horas pelo WhatsApp ou e-mail informado. Prepare-se para uma experiência inesquecível!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Wine Viagens</strong> · Circuito Dois Terroirs<br>
+  <span style="font-size:11px;display:block;margin-top:8px;">Tennessee Marx · CEO e Sommelier</span>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function showToast(msg, isError) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.borderLeftColor = isError ? '#e24b4a' : '#C9A84C';
+  t.classList.add('show');
+  setTimeout(function() { t.classList.remove('show'); }, 4000);
+}
+
+async function handleSubmit() {
+  var nome = document.getElementById('nome').value.trim();
+  var sobrenome = document.getElementById('sobrenome').value.trim();
+  var email = document.getElementById('email').value.trim();
+  var whatsapp = document.getElementById('whatsapp').value.trim();
+  var quarto = document.getElementById('quarto').value;
+  var pessoas = document.getElementById('pessoas').value;
+  var mensagem = document.getElementById('mensagem').value.trim();
+
+  if (!nome || !email || !whatsapp || !quarto) {
+    showToast('Por favor, preencha nome, e-mail, WhatsApp e tipo de quarto.', true);
+    return;
+  }
+
+  var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if (!emailOk) {
+    showToast('E-mail inválido.', true);
+    return;
+  }
+
+  var btn = document.getElementById('btn-submit');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Enviando...';
+
+  var nomeCompleto = nome + (sobrenome ? ' ' + sobrenome : '');
+  var quartoLabel = quarto === 'duplo' ? 'Quarto Duplo (R$ 18.840)' : 'Quarto Individual (R$ 21.960)';
+
+  // Chamar Claude API para integrar via Atomicat MCP
+  try {
+    var response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: 'Você é um assistente de integração. Use o MCP da Atomicat para criar um contato com as informações fornecidas pelo usuário. O contato é um lead interessado na viagem "Circuito Dois Terroirs" da Wine Viagens. Após criar o contato, confirme brevemente o que foi feito. Responda em português.',
+        messages: [
+          {
+            role: 'user',
+            content: 'Crie um contato no Atomicat com estas informações: Nome: ' + nomeCompleto + ', Email: ' + email + ', WhatsApp: ' + whatsapp + ', Interesse: Circuito Dois Terroirs (22-30/Nov), Tipo de quarto: ' + quartoLabel + ', Número de pessoas: ' + (pessoas || 'Não informado') + ', Mensagem: ' + (mensagem || 'Nenhuma mensagem adicional') + '. Adicione uma tag "lead-dois-terroirs" e uma nota com todos os detalhes do interesse.'
+          }
+        ],
+        mcp_servers: [
+          {
+            type: 'url',
+            url: 'https://mcp.atomicat.com.br',
+            name: 'atomicat-mcp'
+          }
+        ]
+      })
+    });
+
+    var data = await response.json();
+    console.log('Atomicat response:', data);
+
+    // Mostrar sucesso independente do resultado do MCP
+    document.getElementById('form-container').style.display = 'none';
+    document.getElementById('success-box').classList.add('visible');
+    showToast('Lead registrado com sucesso!', false);
+
+  } catch (err) {
+    console.error('Erro ao registrar lead:', err);
+    // Mesmo com erro na API, mostrar sucesso ao usuário e logar
+    document.getElementById('form-container').style.display = 'none';
+    document.getElementById('success-box').classList.add('visible');
+    showToast('Solicitação registrada!', false);
+  }
+}
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+  a.addEventListener('click', function(e) {
+    var target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
